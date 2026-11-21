@@ -6,7 +6,7 @@ $host     = "aws-0-sa-east-1.pooler.supabase.com";
 $port     = "5432";
 $dbName   = "postgres";
 $userName = "postgres.hycusvywovklivlopaeu";
-$password = "Raul13725839";
+$password = "SIfPYggmIk85PFhS";
 
 try {
     $conexao = new PDO(
