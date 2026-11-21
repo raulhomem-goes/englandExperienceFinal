@@ -52,6 +52,25 @@
             </div>
         </nav>
     </header>
+    <main>
+        <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10" id="inicio">
+            <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10" id="inicio">
+                <img src=""
+                    class="w-full h-full object-cover object-[35%_center] md:object-center" alt="Inglaterra">
+            </div>
+        </div>
+        <div class="relative min-h-[55svh] md:min-h-[100svh] overflow-hidden">
+            <div class="relative min-h-[55svh] md:min-h-[100svh] overflow-hidden">
+                <h1 class="font-impact text-white text-left leading-[0.9] md:leading-none text-[10rem] md:text-[13rem] p-4 md:p-10 mt-8 md:mt-20 md:ml-10 emptyText">
+                    Identidade
+                </h1>
+                <h1 class="font-impact text-white text-left leading-[0.9] md:leading-none text-[7rem] md:text-[10rem] p-4 md:p-10 md:ml-10 -mt-16">
+                    Visual
+                </h1>
+            </div>
+        </div>
+    </main>
+    <?php require_once './components/footer.php' ?>
 </body>
 
 </html>

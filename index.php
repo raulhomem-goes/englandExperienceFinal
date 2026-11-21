@@ -180,9 +180,7 @@ $layoutsGaleria = [
                 </div>
             </div>
         </section>
-        <footer>
-            <a href="./includes/login.php" class="text-white">Entrar</a>
-        </footer>
+        <?php require_once './components/footer.php' ?>
     </main>
     <script>
         const frase = "Mais que um país. Uma experiência inteira. Onde se encontra a cultura.";
