@@ -2,12 +2,22 @@
 require_once('./config/database.php');
 $sql = $conexao->prepare("SELECT nome FROM imagemprincipal ORDER BY id DESC LIMIT 1");
 $sql->execute();
+
 $imagemPrincipal = $sql->fetch(PDO::FETCH_ASSOC);
 $nomeImagem = $imagemPrincipal['nome'] ?? '';
 $caminhoBanner = './src/uploads/' . $nomeImagem;
 if (empty($nomeImagem) || !file_exists(__DIR__ . '/src/uploads/' . $nomeImagem)) {
     $caminhoBanner = './assets/img/englandImage.png';
 }
+
+$imagemFooter = $sql->fetch(PDO::FETCH_ASSOC);
+$nomeImagemFooter = $imagemFooter['nome'] ?? '';
+$caminhoFooter = './src/uploads/' . $nomeImagemFooter;
+if (empty($nomeImagemFooter) || !file_exists(__DIR__ . '/src/uploads/' . $nomeImagemFooter)) {
+    $caminhoFooter = './assets/img/englandImage.png';
+}
+
+
 $pontosGaleria = [];
 try {
     $stmtPontos = $conexao->query("SELECT nome, descricao, imagem, posicao FROM pontosturisticos ORDER BY posicao ASC, id ASC");
@@ -24,7 +34,6 @@ try {
     $pontosGaleria = [];
 }
 
-// Se não houver nenhum no banco, mostra os pontos padrão (os que já existiam)
 if (empty($pontosGaleria)) {
     $pontosGaleria = [
         ['nome' => 'Stonehenge', 'imagem' => './assets/img/horizontalImage.png', 'descricao' => 'Monumento pré-histórico localizado em Wiltshire, na Inglaterra. Formado por grandes pedras dispostas em círculos, é um dos sítios arqueológicos mais conhecidos do mundo.'],
@@ -35,7 +44,6 @@ if (empty($pontosGaleria)) {
     ];
 }
 
-// Padrão do grid: repete a cada 5 itens (4+2 / 2+2+2 colunas)
 $layoutsGaleria = [
     'col-span-2 md:col-span-4 aspect-[3/2]',
     'col-span-2 md:col-span-2 aspect-[3/2] md:aspect-auto',
@@ -181,7 +189,16 @@ $layoutsGaleria = [
             </div>
         </section>
         <footer>
-            <a href="./includes/login.php" class="text-white">Entrar</a>
+            <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10" id="inicio">
+                <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10 brightness-50" id="inicio">
+                    <img src="<?= htmlspecialchars($caminhoFooter) ?>"
+                        class="w-full h-full object-cover object-[35%_center] md:object-center" alt="Inglaterra">
+                </div>
+            </div>
+            <div class="columns-3">
+                
+                <a href="./includes/login.php" class="text-white">Admin</a>
+            </div>
         </footer>
     </main>
     <script>

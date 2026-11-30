@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="relative z-10 w-full max-w-md mx-5 bg-black/50 backdrop-blur-md border border-white/20 p-8 md:p-12">
                 <h1 class="font-impact text-6xl md:text-7xl mb-2">LOGIN</h1>
                 <p class="text-gray-300 mb-8">Entre para continuar sua experiência.</p>
-                <form action="#" method="POST" class="flex flex-col gap-5">
+                <form id="login" action="#" method="POST" class="flex flex-col gap-5">
                     <div>
                         <label for="email" class="block text-sm mb-2">E-mail</label>
                         <input type="email" id="email" name="email" placeholder="seuemail@email.com" required class="w-full bg-white/10 border border-white/30 p-3 text-white placeholder-gray-400 outline-none focus:border-rose-600 transition-colors">
