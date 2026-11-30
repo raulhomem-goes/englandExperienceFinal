@@ -188,6 +188,7 @@ $layoutsGaleria = [
                 </div>
             </div>
         </section>
+<<<<<<< HEAD
         <footer>
             <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10" id="inicio">
                 <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10 brightness-50" id="inicio">
@@ -200,6 +201,9 @@ $layoutsGaleria = [
                 <a href="./includes/login.php" class="text-white">Admin</a>
             </div>
         </footer>
+=======
+        <?php require_once './components/footer.php' ?>
+>>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
     </main>
     <script>
         const frase = "Mais que um país. Uma experiência inteira. Onde se encontra a cultura.";

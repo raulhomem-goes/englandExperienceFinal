@@ -1,7 +1,33 @@
 <?php
 require_once __DIR__ . '/config/database.php';
+
+// Normaliza o caminho da imagem do surfista (aceita só o nome do arquivo ou o caminho completo)
+function urlImagemSurfista($v)
+{
+    $v = trim((string) $v);
+    if ($v === '') return '';
+    if (preg_match('#^(https?:)?//#', $v) || $v[0] === '/') return $v;
+    if (strpos($v, '/') !== false) return './' . ltrim($v, './');
+    return './src/uploads/surfistas/' . $v;
+}
+
+// Banner da página: imagem mais recente da tabela "imagemSurfe" (ou a imagem padrão)
+$caminhoBannerSurfe = './assets/img/surfeBG.jpg';
 try {
-    $sql = 'SELECT id, "imagemSurfista", nome, descricao, posicao FROM public.surfistas ORDER BY posicao ASC';
+    $nomeBanner = $conexao->query('SELECT nome FROM public."imagemSurfe" ORDER BY id DESC LIMIT 1')->fetchColumn();
+    if ($nomeBanner) {
+        $nomeBanner = basename($nomeBanner);
+        if (is_file(__DIR__ . '/src/uploads/bannerSurfe/' . $nomeBanner)) {
+            $caminhoBannerSurfe = './src/uploads/bannerSurfe/' . $nomeBanner;
+        }
+    }
+} catch (PDOException $e) {
+    error_log("Erro ao buscar banner de surfe: " . $e->getMessage());
+}
+
+// Surfistas
+try {
+    $sql = 'SELECT id, "imagemSurfista", nome, descricao, posicao FROM public.surfistas ORDER BY posicao ASC, id ASC';
     $stmt = $conexao->query($sql);
     $surfistas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
@@ -130,7 +156,7 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QU
         </nav>
     </header>
     <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10">
-        <img src="./assets/img/surfeBG.jpg" class="w-full h-full object-cover object-[35%_center] md:object-center" alt="">
+        <img src="<?= htmlspecialchars($caminhoBannerSurfe, ENT_QUOTES, 'UTF-8') ?>" class="w-full h-full object-cover object-[35%_center] md:object-center" alt="">
     </div>
     <div class="relative min-h-[55svh] md:min-h-[100svh] overflow-hidden">
         <h1 class="font-impact text-white text-left leading-[0.9] md:leading-none text-[10rem] md:text-[13rem] p-4 md:p-10 mt-8 md:mt-20 md:ml-10 emptyText">
@@ -168,13 +194,12 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QU
                     <div class="group relative col-span-1 <?= $layout['grid'] ?> overflow-hidden rounded-sm <?= $layout['bg'] ?>">
                         <?php if (!empty($surfista['imagemSurfista'])): ?>
                             <img
-                                src="<?= htmlspecialchars($surfista['imagemSurfista'], ENT_QUOTES, 'UTF-8') ?>"
+                                src="<?= htmlspecialchars(urlImagemSurfista($surfista['imagemSurfista']), ENT_QUOTES, 'UTF-8') ?>"
                                 alt="<?= htmlspecialchars($surfista['nome'], ENT_QUOTES, 'UTF-8') ?>"
                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                         <?php endif; ?>
                         <div class="absolute inset-0 bg-gradient-to-t from-[#07182c] via-transparent to-transparent"></div>
                         <div class="absolute bottom-0 left-0 p-6 md:p-8">
-                            <p class="text-xs tracking-[0.2em] uppercase text-gray-300">Surfista local</p>
                             <h2 class="font-impact text-5xl md:text-7xl text-white uppercase leading-none">
                                 <?= htmlspecialchars($surfista['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>
                             </h2>
@@ -211,15 +236,17 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QU
                     <ul id="spot-list" class="overflow-y-auto divide-y divide-slate-100 flex-1"></ul>
                 </aside>
             </div>
-            <footer class="flex flex-wrap justify-between gap-2 mt-5 text-xs text-blue-200">
+            <!-- Legenda do mapa (div, para não ficar com dois <footer> na página) -->
+            <div class="flex flex-wrap justify-between gap-2 mt-5 text-xs text-blue-200">
                 <span>
                     <span class="inline-block w-2 h-2 rounded-full bg-rose-600 mr-1"></span>
                     Pontos de surfe (<?= count($spots) ?>)
                 </span>
                 <span>Coordenadas aproximadas · Mapa © OpenStreetMap</span>
-            </footer>
+            </div>
         </div>
     </section>
+    <?php require_once './components/footer.php' ?>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         const spots = <?= json_encode($spots, $jsonFlags) ?>;
