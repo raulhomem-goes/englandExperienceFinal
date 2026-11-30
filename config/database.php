@@ -8,12 +8,6 @@ $dbName   = "if0_43524013_inglesver"; // Substitua pelo nome correto do banco no
 $userName = "if0_43524013";          // Substitua pelo usuário correto do MariaDB
 $password = "A7y0j6hdp0pL";
 
-//$host     = "aws-0-sa-east-1.pooler.supabase.com";
-//$port     = "5432";
-//$dbName   = "postgres";
-//$userName = "postgres.hycusvywovklivlopaeu";
-//$password = "SIfPYggmIk85PFhS";
-
 try {
     // Mudança de 'pgsql:' para 'mysql:' no DSN do PDO
     $conexao = new PDO(

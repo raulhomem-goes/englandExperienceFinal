@@ -60,8 +60,8 @@ $layoutsGaleria = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://use.typekit.net/ghm2efo.css">
+    <link rel="stylesheet" href="./src/output.css">
     <link rel="stylesheet" href="./assets/css/style.css">
-    <link href="./src/output.css" rel="stylesheet">
     <title>EnglandExperience</title>
 </head>
 
@@ -188,8 +188,8 @@ $layoutsGaleria = [
                 </div>
             </div>
         </section>
-<<<<<<< HEAD
-        <footer>
+        <<<<<<< HEAD
+            <footer>
             <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10" id="inicio">
                 <div class="fixed inset-x-0 top-0 h-[55svh] md:inset-0 md:h-auto -z-10 brightness-50" id="inicio">
                     <img src="<?= htmlspecialchars($caminhoFooter) ?>"
@@ -197,13 +197,13 @@ $layoutsGaleria = [
                 </div>
             </div>
             <div class="columns-3">
-                
+
                 <a href="./includes/login.php" class="text-white">Admin</a>
             </div>
-        </footer>
-=======
-        <?php require_once './components/footer.php' ?>
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
+            </footer>
+            =======
+            <?php require_once './components/footer.php' ?>
+            >>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
     </main>
     <script>
         const frase = "Mais que um país. Uma experiência inteira. Onde se encontra a cultura.";
