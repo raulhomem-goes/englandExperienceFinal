@@ -45,7 +45,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body class="min-h-screen bg-black text-white">
     <main class="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <img src="./assets/img/inglaterra.jpg" class="absolute inset-0 w-full h-full object-cover" alt="">
         <div class="absolute inset-0 bg-black/65"></div>
         <form action="login.php" method="POST">
             <a href="./index.php" class="absolute top-6 left-6 z-10 font-impact text-2xl text-white hover:text-rose-600 transition-colors">

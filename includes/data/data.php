@@ -12,6 +12,6 @@ $pontosTuristicos = $sql->fetchAll(PDO::FETCH_ASSOC);
 $sql = $conexao->prepare("SELECT id, nome FROM imagemPrincipal ORDER BY id DESC");
 $sql->execute();
 $imagemPrincipal = $sql->fetchAll(PDO::FETCH_ASSOC);
-$sql = $conexao->prepare("SELECT id, nome FROM public.imagemfooter ORDER BY id DESC");
+$sql = $conexao->prepare("SELECT id, nome FROM imagemfooter ORDER BY id DESC");
 $sql->execute();
 $imagemFooter = $sql->fetchAll(PDO::FETCH_ASSOC);

@@ -20,7 +20,7 @@ if (!$id || $imagem === '' || strlen($imagem) > 2048 || !filter_var($imagem, FIL
     exit;
 }
 try {
-    $sql = 'UPDATE public.surfistas SET "imagemSurfista" = :imagem WHERE id = :id';
+    $sql = 'UPDATE surfistas SET "imagemSurfista" = :imagem WHERE id = :id';
     $stmt = $conexao->prepare($sql);
     $stmt->execute([
         ':imagem' => $imagem,

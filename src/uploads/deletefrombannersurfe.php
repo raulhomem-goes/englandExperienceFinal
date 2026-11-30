@@ -9,7 +9,7 @@ if (!$id) {
 }
 
 try {
-    $stmt = $conexao->prepare('DELETE FROM public."imagemSurfe" WHERE id = ?');
+    $stmt = $conexao->prepare('DELETE FROM imagemSurfe WHERE id = ?');
     $stmt->execute([$id]);
 } catch (Throwable $e) {
     error_log('Erro ao tirar imagem do banner de surfe: ' . $e->getMessage());

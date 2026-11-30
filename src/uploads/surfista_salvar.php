@@ -1,5 +1,4 @@
 <?php
-<<<<<<< HEAD
 // Local: src/uploads/surfista_salvar.php
 // Adiciona (sem "id") ou edita (com "id") um surfista, mantendo as posições 1..n.
 session_start();
@@ -14,7 +13,6 @@ function voltar(string $msg): void
     exit;
 }
 
-=======
 session_start();
 require_once __DIR__ . '/../../config/database.php';
 
@@ -48,26 +46,24 @@ function removerArquivo($valor): void
 // Coloca o surfista na posição pedida e renumera todos (1..n) sem colidir
 function reordenar(PDO $c, int $id, int $pos): void
 {
-    $st = $c->prepare('SELECT id FROM public.surfistas WHERE id <> :id ORDER BY posicao ASC, id ASC');
+    $st = $c->prepare('SELECT id FROM surfistas WHERE id <> :id ORDER BY posicao ASC, id ASC');
     $st->execute([':id' => $id]);
     $ids = $st->fetchAll(PDO::FETCH_COLUMN);
     $pos = max(1, min($pos, count($ids) + 1));
     array_splice($ids, $pos - 1, 0, [$id]);
 
-    $c->exec('UPDATE public.surfistas SET posicao = posicao + 1000000');
-    $up = $c->prepare('UPDATE public.surfistas SET posicao = :p WHERE id = :id');
+    $c->exec('UPDATE surfistas SET posicao = posicao + 1000000');
+    $up = $c->prepare('UPDATE surfistas SET posicao = :p WHERE id = :id');
     foreach ($ids as $i => $sid) {
         $up->execute([':p' => $i + 1, ':id' => $sid]);
     }
 }
 
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
 if (!isset($_SESSION['user_id'])) {
     header('Location: ../../index.php');
     exit;
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-<<<<<<< HEAD
     voltar('surf_erro');
 }
 if (empty($_POST['csrf']) || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
@@ -79,7 +75,7 @@ if (empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) >
 }
 
 $id        = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
-=======
+
     voltar('surfista_erro');
 }
 if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
@@ -87,13 +83,11 @@ if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
 }
 
 $id        = (int) ($_POST['id'] ?? 0);
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
 $nome      = trim($_POST['nome'] ?? '');
 $descricao = trim($_POST['descricao'] ?? '');
 $posicao   = (int) ($_POST['posicao'] ?? 0);
 
 if ($nome === '' || mb_strlen($nome) > 150 || $descricao === '' || $posicao < 1) {
-<<<<<<< HEAD
     voltar('surf_erro');
 }
 
@@ -137,8 +131,8 @@ try {
     if ($id === null) {
         // ---------- ADICIONAR ----------
         $stmt = $conexao->prepare(
-            'INSERT INTO public.surfistas ("imagemSurfista", nome, descricao, posicao)
-             VALUES (:img, :nome, :descricao, 2000000000) RETURNING id'
+            'INSERT INTO surfistas ("imagemSurfista", nome, descricao, posicao)
+            VALUES (:img, :nome, :descricao, 2000000000) RETURNING id'
         );
         $stmt->execute([
             ':img'       => $caminhoPublico . $novoArquivo,
@@ -149,18 +143,18 @@ try {
         $resultado = 'surf_ok';
     } else {
         // ---------- EDITAR ----------
-        $stmtAtual = $conexao->prepare('SELECT "imagemSurfista" FROM public.surfistas WHERE id = :id');
+        $stmtAtual = $conexao->prepare('SELECT "imagemSurfista" FROM surfistas WHERE id = :id');
         $stmtAtual->execute([':id' => $id]);
         $atual = $stmtAtual->fetch(PDO::FETCH_ASSOC);
         if (!$atual) {
             throw new RuntimeException('Surfista não encontrado');
         }
         if ($novoArquivo !== null) {
-            $stmt = $conexao->prepare('UPDATE public.surfistas SET nome = :nome, descricao = :descricao, "imagemSurfista" = :img WHERE id = :id');
+            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao, "imagemSurfista" = :img WHERE id = :id');
             $stmt->execute([':nome' => $nome, ':descricao' => $descricao, ':img' => $caminhoPublico . $novoArquivo, ':id' => $id]);
             $antiga = basename((string) $atual['imagemSurfista']);
         } else {
-            $stmt = $conexao->prepare('UPDATE public.surfistas SET nome = :nome, descricao = :descricao WHERE id = :id');
+            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao WHERE id = :id');
             $stmt->execute([':nome' => $nome, ':descricao' => $descricao, ':id' => $id]);
         }
         $alvo = $id;
@@ -173,7 +167,6 @@ try {
     array_splice($ids, $indice, 0, [$alvo]);
     reordenarSurfistas($conexao, $ids);
 
-=======
     voltar('surfista_erro');
 }
 
@@ -209,7 +202,7 @@ try {
     $conexao->beginTransaction();
 
     if ($id > 0) {
-        $st = $conexao->prepare('SELECT "imagemSurfista" FROM public.surfistas WHERE id = :id FOR UPDATE');
+        $st = $conexao->prepare('SELECT "imagemSurfista" FROM surfistas WHERE id = :id FOR UPDATE');
         $st->execute([':id' => $id]);
         $atual = $st->fetch(PDO::FETCH_ASSOC);
         if (!$atual) {
@@ -217,7 +210,7 @@ try {
         }
         $imagemAntiga = $atual['imagemSurfista'];
 
-        $sql = 'UPDATE public.surfistas SET nome = :nome, descricao = :descricao'
+        $sql = 'UPDATE surfistas SET nome = :nome, descricao = :descricao'
             . ($novaImagem ? ', "imagemSurfista" = :img' : '')
             . ' WHERE id = :id';
         $up = $conexao->prepare($sql);
@@ -228,8 +221,8 @@ try {
         $up->execute($params);
     } else {
         $ins = $conexao->prepare(
-            'INSERT INTO public.surfistas (nome, descricao, "imagemSurfista", posicao)
-            VALUES (:nome, :descricao, :img, (SELECT COALESCE(MAX(posicao), 0) + 1 FROM public.surfistas))
+            'INSERT INTO surfistas (nome, descricao, "imagemSurfista", posicao)
+            VALUES (:nome, :descricao, :img, (SELECT COALESCE(MAX(posicao), 0) + 1 FROM surfistas))
             RETURNING id'
         );
         $ins->execute([':nome' => $nome, ':descricao' => $descricao, ':img' => $novaImagem]);
@@ -237,13 +230,11 @@ try {
     }
 
     reordenar($conexao, $id, $posicao);
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
     $conexao->commit();
 } catch (Throwable $e) {
     if ($conexao->inTransaction()) {
         $conexao->rollBack();
     }
-<<<<<<< HEAD
     error_log('Erro ao salvar surfista: ' . $e->getMessage());
     if ($novoArquivo) {
         @unlink($pastaDestino . '/' . $novoArquivo);
@@ -256,7 +247,6 @@ if ($antiga !== '' && is_file($pastaDestino . '/' . $antiga)) {
     @unlink($pastaDestino . '/' . $antiga);
 }
 voltar($resultado);
-=======
     if ($arquivoNovo) {
         removerArquivo($arquivoNovo);
     }
@@ -270,4 +260,3 @@ if ($novaImagem && $imagemAntiga) {
 }
 
 voltar(isset($atual) ? 'surfista_edit_ok' : 'surfista_ok');
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07

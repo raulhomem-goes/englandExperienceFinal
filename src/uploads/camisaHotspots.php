@@ -152,8 +152,8 @@ if ($acao === 'salvar') {
 
     try {
         $conexao->beginTransaction();
-        $conexao->exec('DELETE FROM public.camisa_looks');
-        $ins = $conexao->prepare('INSERT INTO public.camisa_looks (nome, imagem, pins, ordem) VALUES (?, ?, ?::jsonb, ?)');
+        $conexao->exec('DELETE FROM camisa_looks');
+        $ins = $conexao->prepare('INSERT INTO camisa_looks (nome, imagem, pins, ordem) VALUES (?, ?, ?, ?)');
         foreach ($limpos as $i => $l) {
             $ins->execute([$l['nome'], $l['imagem'], json_encode($l['pins'], JSON_UNESCAPED_UNICODE), $i]);
         }

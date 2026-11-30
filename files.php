@@ -10,7 +10,6 @@ if (empty($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
 
-<<<<<<< HEAD
 // Resolve o caminho da imagem do surfista.
 // Aceita só o nome do arquivo, caminhos relativos (./src/...) e URLs já salvas no banco.
 function caminhoImagemSurfista(string $valor): string
@@ -28,14 +27,12 @@ function caminhoImagemSurfista(string $valor): string
 // Surfistas (mesma estrutura dos pontos turísticos)
 $surfistas = [];
 try {
-    $stmtSurfistas = $conexao->query('SELECT id, "imagemSurfista", nome, descricao, posicao FROM public.surfistas ORDER BY posicao ASC, id ASC');
+    $stmtSurfistas = $conexao->query('SELECT id, "imagemSurfista", nome, descricao, posicao FROM surfistas ORDER BY posicao ASC, id ASC');
     $surfistas = $stmtSurfistas->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar surfistas: " . $e->getMessage());
 }
 
-=======
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
 // Pontos turísticos (tabela própria, independente da imagem principal)
 $pontos = [];
 try {
@@ -45,11 +42,6 @@ try {
     $pontos = [];
 }
 
-<<<<<<< HEAD
-// Mensagens de retorno dos scripts
-=======
-// Mensagens de retorno dos scripts (pontos turísticos e surfistas)
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
 $mensagens = [
     'ponto_ok'       => ['Ponto turístico adicionado com sucesso.', 'text-green-400'],
     'ponto_del'      => ['Ponto turístico removido.', 'text-green-400'],
@@ -165,13 +157,10 @@ $msgAtual = $mensagens[$msgKey] ?? null;
                 </div>
             </div>
 
-<<<<<<< HEAD
             <!-- ======================== PONTOS TURÍSTICOS ======================== -->
             <section id="pontos" class="mt-8 bg-black/60 backdrop-blur-md border border-white/20 p-6 md:p-10 rounded-sm">
-=======
             <!-- SECTION: PONTOS TURÍSTICOS (não mexe no banner/imagem principal) -->
             <section class="mt-8 bg-black/60 backdrop-blur-md border border-white/20 p-6 md:p-10 rounded-sm">
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
                 <div class="flex items-center justify-between mb-8 border-b border-white/20 pb-5">
                     <div>
                         <h2 class="font-impact text-3xl md:text-4xl text-white">PONTOS TURÍSTICOS</h2>
@@ -253,7 +242,6 @@ $msgAtual = $mensagens[$msgKey] ?? null;
                     <p class="text-gray-400 text-center py-10">Nenhum ponto turístico cadastrado. O site exibe os pontos padrão enquanto a lista estiver vazia.</p>
                 <?php } ?>
             </section>
-<<<<<<< HEAD
 
             <!-- ============================ SURFISTAS ============================ -->
             <section id="surfistas" class="mt-8 bg-black/60 backdrop-blur-md border border-white/20 p-6 md:p-10 rounded-sm">
@@ -415,8 +403,6 @@ $msgAtual = $mensagens[$msgKey] ?? null;
                     </a>
                 </div>
             </div>
-
-=======
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10">
                 <div class="flex">
                     <a href="filesSurfista.php" class="group flex items-center justify-center border border-white/40 bg-white/10 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white hover:text-black hover:-translate-y-1">
@@ -429,7 +415,6 @@ $msgAtual = $mensagens[$msgKey] ?? null;
                     </a>
                 </div>
             </div>
->>>>>>> fea568a20735af7d6b75232f64a0fcb850f22a07
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10">
                 <a href="index.php" class="group flex items-center justify-center border border-white/40 bg-white/10 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white hover:text-black hover:-translate-y-1">
                     Voltar ao início

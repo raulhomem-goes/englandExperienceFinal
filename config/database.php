@@ -2,12 +2,18 @@
 // Conexão com o banco de dados MariaDB/MySQL usando PDO.
 // ATENÇÃO: este arquivo contém a senha do banco. Não envie para o GitHub nem para ninguém.
 
-$host     = "sql306.infinityfree.com";
+// $host     = "sql306.infinityfree.com";
+// $port     = "3306";
+// $dbName   = "if0_43524013_inglesver"; // Substitua pelo nome correto do banco no MariaDB
+// $userName = "if0_43524013";          // Substitua pelo usuário correto do MariaDB
+// $password = "A7y0j6hdp0pL";
+
+
+$host     = "localhost";
 $port     = "3306";
 $dbName   = "if0_43524013_inglesver"; // Substitua pelo nome correto do banco no MariaDB
-$userName = "if0_43524013";          // Substitua pelo usuário correto do MariaDB
-$password = "A7y0j6hdp0pL";
-
+$userName = "root";          // Substitua pelo usuário correto do MariaDB
+$password = "";
 try {
     // Mudança de 'pgsql:' para 'mysql:' no DSN do PDO
     $conexao = new PDO(

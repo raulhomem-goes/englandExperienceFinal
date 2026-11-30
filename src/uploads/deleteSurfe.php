@@ -11,7 +11,7 @@ if (!$id) {
 try {
     $conexao->beginTransaction();
 
-    $stmt = $conexao->prepare('SELECT nome FROM public.imagensenviadassurfe WHERE id = ? FOR UPDATE');
+    $stmt = $conexao->prepare('SELECT nome FROM imagensenviadassurfe WHERE id = ? FOR UPDATE');
     $stmt->execute([$id]);
     $arquivo = $stmt->fetchColumn();
     if (!$arquivo) {
@@ -20,9 +20,9 @@ try {
     }
 
     // Tira do banner e da galeria na mesma transação
-    $stmt = $conexao->prepare('DELETE FROM public."imagemSurfe" WHERE nome = ?');
+    $stmt = $conexao->prepare('DELETE FROM imagemSurfe WHERE nome = ?');
     $stmt->execute([$arquivo]);
-    $stmt = $conexao->prepare('DELETE FROM public.imagensenviadassurfe WHERE id = ?');
+    $stmt = $conexao->prepare('DELETE FROM imagensenviadassurfe WHERE id = ?');
     $stmt->execute([$id]);
 
     $conexao->commit();

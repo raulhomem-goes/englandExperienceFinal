@@ -24,7 +24,7 @@ if (!move_uploaded_file($f['tmp_name'], PASTA_BANNER . $arquivo)) {
 }
 
 try {
-    $st = $conexao->prepare('INSERT INTO public.imagensenviadassurfe (nome, datahoraupload) VALUES (:nome, NOW())');
+    $st = $conexao->prepare('INSERT INTO imagensenviadassurfe (nome, datahoraupload) VALUES (:nome, NOW())');
     $st->execute([':nome' => $arquivo]);
 } catch (Throwable $e) {
     removerBanner($arquivo);

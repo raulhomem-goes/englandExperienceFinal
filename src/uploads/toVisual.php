@@ -9,7 +9,7 @@ if (!$id) {
 }
 
 try {
-    $stmt = $conexao->prepare('SELECT nome FROM public.imagensenviadasvisual WHERE id = ?');
+    $stmt = $conexao->prepare('SELECT nome FROM imagensenviadasvisual WHERE id = ?');
     $stmt->execute([$id]);
     $arquivo = $stmt->fetchColumn();
     if (!$arquivo) {
@@ -17,10 +17,10 @@ try {
     }
 
     // Só insere no banner se ainda não estiver lá
-    $stmt = $conexao->prepare('SELECT id FROM public."imagemVisual" WHERE nome = ?');
+    $stmt = $conexao->prepare('SELECT id FROM imagemVisual WHERE nome = ?');
     $stmt->execute([$arquivo]);
     if (!$stmt->fetchColumn()) {
-        $stmt = $conexao->prepare('INSERT INTO public."imagemVisual" (nome, datahoraupload) VALUES (?, NOW())');
+        $stmt = $conexao->prepare('INSERT INTO imagemVisual (nome, datahoraupload) VALUES (?, NOW())');
         $stmt->execute([$arquivo]);
     }
 } catch (Throwable $e) {

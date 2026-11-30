@@ -13,13 +13,13 @@ if (!$id || $id < 1) {
     exit('Imagem inválida.');
 }
 try {
-    $stmt = $conexao->prepare("SELECT nome FROM public.imagemfooter WHERE id = :id");
+    $stmt = $conexao->prepare("SELECT nome FROM imagemfooter WHERE id = :id");
     $stmt->execute([':id' => $id]);
     $imagem = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$imagem) {
         exit('Imagem não encontrada.');
     }
-    $stmt = $conexao->prepare("DELETE FROM public.imagemfooter WHERE id = :id");
+    $stmt = $conexao->prepare("DELETE FROM imagemfooter WHERE id = :id");
     $stmt->execute([':id' => $id]);
     $nome = basename($imagem['nome']);
     $caminho = __DIR__ . DIRECTORY_SEPARATOR . $nome;

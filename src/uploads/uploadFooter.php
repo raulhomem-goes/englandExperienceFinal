@@ -37,7 +37,7 @@ if (!move_uploaded_file($arquivo['tmp_name'], $caminho)) {
     exit('Não foi possível salvar a imagem.');
 }
 try {
-    $stmt = $conexao->prepare("INSERT INTO public.imagemfooter (nome) VALUES (:nome)");
+    $stmt = $conexao->prepare("INSERT INTO imagemfooter (nome) VALUES (:nome)");
     $stmt->execute([':nome' => $novoNome]);
     header('Location: ../../files.php');
     exit;

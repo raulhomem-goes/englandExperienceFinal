@@ -13,8 +13,8 @@ if (empty($_SESSION['csrf'])) {
 $imagensVisual = [];
 $imagemVisualPrincipal = [];
 try {
-    $imagensVisual = $conexao->query('SELECT id, nome FROM public.imagensenviadasvisual ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
-    $imagemVisualPrincipal = $conexao->query('SELECT id, nome FROM public."imagemVisual" ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
+    $imagensVisual = $conexao->query('SELECT id, nome FROM imagensenviadasvisual ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
+    $imagemVisualPrincipal = $conexao->query('SELECT id, nome FROM imagemVisual ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar imagens do banner: " . $e->getMessage());
 }

@@ -23,8 +23,8 @@ function urlImagemSurfista($v)
 $imagensSurfe = [];
 $imagemSurfePrincipal = [];
 try {
-    $imagensSurfe = $conexao->query('SELECT id, nome FROM public.imagensenviadassurfe ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
-    $imagemSurfePrincipal = $conexao->query('SELECT id, nome FROM public."imagemSurfe" ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
+    $imagensSurfe = $conexao->query('SELECT id, nome FROM imagensenviadassurfe ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
+    $imagemSurfePrincipal = $conexao->query('SELECT id, nome FROM imagemSurfe ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar imagens do banner de surfe: " . $e->getMessage());
 }
@@ -32,7 +32,7 @@ try {
 // Surfistas
 $surfistas = [];
 try {
-    $stmtSurfistas = $conexao->query('SELECT id, "imagemSurfista", nome, descricao, posicao FROM public.surfistas ORDER BY posicao ASC, id ASC');
+    $stmtSurfistas = $conexao->query('SELECT id, "imagemSurfista", nome, descricao, posicao FROM surfistas ORDER BY posicao ASC, id ASC');
     $surfistas = $stmtSurfistas->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar surfistas: " . $e->getMessage());

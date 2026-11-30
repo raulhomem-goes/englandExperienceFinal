@@ -14,7 +14,7 @@ function urlImagemSurfista($v)
 // Banner da página: imagem mais recente da tabela "imagemSurfe" (ou a imagem padrão)
 $caminhoBannerSurfe = './assets/img/surfeBG.jpg';
 try {
-    $nomeBanner = $conexao->query('SELECT nome FROM public."imagemSurfe" ORDER BY id DESC LIMIT 1')->fetchColumn();
+    $nomeBanner = $conexao->query('SELECT nome FROM imagemSurfe ORDER BY id DESC LIMIT 1')->fetchColumn();
     if ($nomeBanner) {
         $nomeBanner = basename($nomeBanner);
         if (is_file(__DIR__ . '/src/uploads/bannerSurfe/' . $nomeBanner)) {
@@ -27,7 +27,7 @@ try {
 
 // Surfistas
 try {
-    $sql = 'SELECT id, "imagemSurfista", nome, descricao, posicao FROM public.surfistas ORDER BY posicao ASC, id ASC';
+    $sql = 'SELECT id, "imagemSurfista", nome, descricao, posicao FROM surfistas ORDER BY posicao ASC, id ASC';
     $stmt = $conexao->query($sql);
     $surfistas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {

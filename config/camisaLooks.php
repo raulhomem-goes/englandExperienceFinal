@@ -39,7 +39,7 @@ function camisaCarregarLooks(PDO $conexao): array
 {
     $looks = [];
     try {
-        $rows = $conexao->query('SELECT nome, imagem, pins FROM public.camisa_looks ORDER BY ordem, id')->fetchAll(PDO::FETCH_ASSOC);
+        $rows = $conexao->query('SELECT nome, imagem, pins FROM camisa_looks ORDER BY ordem, id')->fetchAll(PDO::FETCH_ASSOC);
         foreach ($rows as $r) {
             $pins = json_decode((string) $r['pins'], true);
             $looks[] = [
