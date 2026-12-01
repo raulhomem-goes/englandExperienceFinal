@@ -1,64 +1,37 @@
 <?php
-// Local: src/uploads/surfista_salvar.php
-// Adiciona (sem "id") ou edita (com "id") um surfista, mantendo as posições 1..n.
 session_start();
 require_once __DIR__ . '/../../config/database.php';
-require_once __DIR__ . '/surfista_ordem.php';
-
-const TAMANHO_MAX = 5 * 1024 * 1024; // 5 MB
-
+const TAMANHO_MAX = 5 * 1024 * 1024;
+const PASTA_UPLOAD = __DIR__ . '/surfistas/';
+const URL_UPLOAD = './src/uploads/surfistas/';
 function voltar(string $msg): void
 {
-    header('Location: ../../files.php?msg=' . $msg . '#surfistas');
+    header('Location: ../../files.php?msg=' . urlencode($msg) . '#surfistas');
     exit;
 }
-
-session_start();
-require_once __DIR__ . '/../../config/database.php';
-
-// Página para onde voltar caso o navegador não envie o Referer
-const PAGINA_PADRAO = 'filesSurfe.php';
-const PASTA_UPLOAD  = __DIR__ . '/surfistas/';
-const URL_UPLOAD    = './src/uploads/surfistas/';
-
-$conexao->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-function voltar(string $msg): void
-{
-    $pagina = PAGINA_PADRAO;
-    $ref = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH);
-    $base = $ref ? basename($ref) : '';
-    if (preg_match('/^[A-Za-z0-9_\-]+\.php$/', $base) && $base !== basename(__FILE__)) {
-        $pagina = $base;
-    }
-    header('Location: ../../' . $pagina . '?msg=' . $msg . '#mensagem');
-    exit;
-}
-
-function removerArquivo($valor): void
+function removerImagem($valor): void
 {
     $nome = basename((string) $valor);
     if ($nome !== '' && is_file(PASTA_UPLOAD . $nome)) {
         @unlink(PASTA_UPLOAD . $nome);
     }
 }
-
-// Coloca o surfista na posição pedida e renumera todos (1..n) sem colidir
-function reordenar(PDO $c, int $id, int $pos): void
+function reordenar(PDO $conexao, int $id, int $posicao): void
 {
-    $st = $c->prepare('SELECT id FROM surfistas WHERE id <> :id ORDER BY posicao ASC, id ASC');
-    $st->execute([':id' => $id]);
-    $ids = $st->fetchAll(PDO::FETCH_COLUMN);
-    $pos = max(1, min($pos, count($ids) + 1));
-    array_splice($ids, $pos - 1, 0, [$id]);
-
-    $c->exec('UPDATE surfistas SET posicao = posicao + 1000000');
-    $up = $c->prepare('UPDATE surfistas SET posicao = :p WHERE id = :id');
+    $stmt = $conexao->prepare('SELECT id FROM surfistas WHERE id <> :id ORDER BY posicao ASC, id ASC');
+    $stmt->execute([':id' => $id]);
+    $ids = $stmt->fetchAll(PDO::FETCH_COLUMN);
+    $posicao = max(1, min($posicao, count($ids) + 1));
+    array_splice($ids, $posicao - 1, 0, [$id]);
+    $conexao->exec('UPDATE surfistas SET posicao = posicao + 1000000');
+    $update = $conexao->prepare('UPDATE surfistas SET posicao = :posicao WHERE id = :id');
     foreach ($ids as $i => $sid) {
-        $up->execute([':p' => $i + 1, ':id' => $sid]);
+        $update->execute([
+            ':posicao' => $i + 1,
+            ':id' => $sid
+        ]);
     }
 }
-
 if (!isset($_SESSION['user_id'])) {
     header('Location: ../../index.php');
     exit;
@@ -69,194 +42,98 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 if (empty($_POST['csrf']) || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
     voltar('surf_csrf');
 }
-// Se o upload passar de post_max_size, o PHP zera $_POST e $_FILES
 if (empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
     voltar('surf_img');
 }
-
-$id        = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
-
-    voltar('surfista_erro');
-}
-if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
-    voltar('surfista_csrf');
-}
-
-$id        = (int) ($_POST['id'] ?? 0);
-$nome      = trim($_POST['nome'] ?? '');
+$id = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
+$nome = trim($_POST['nome'] ?? '');
 $descricao = trim($_POST['descricao'] ?? '');
-$posicao   = (int) ($_POST['posicao'] ?? 0);
-
+$posicao = (int) ($_POST['posicao'] ?? 1);
 if ($nome === '' || mb_strlen($nome) > 150 || $descricao === '' || $posicao < 1) {
     voltar('surf_erro');
 }
-
-$pastaDestino   = __DIR__ . '/surfistas';
-$caminhoPublico = './src/uploads/surfistas/';
-if (!is_dir($pastaDestino) && !mkdir($pastaDestino, 0775, true)) {
-    error_log('Não foi possível criar a pasta ' . $pastaDestino);
+if (!is_dir(PASTA_UPLOAD) && !mkdir(PASTA_UPLOAD, 0775, true)) {
     voltar('surf_erro');
 }
-
-// ---------- Upload da imagem ----------
 $novoArquivo = null;
-$temUpload = isset($_FILES['imagemSurfista']) && $_FILES['imagemSurfista']['error'] !== UPLOAD_ERR_NO_FILE;
-
+$imagemNova = null;
+$imagemAntiga = null;
+$upload = $_FILES['imagemSurfista'] ?? null;
+$temUpload = $upload && $upload['error'] !== UPLOAD_ERR_NO_FILE;
 if ($temUpload) {
-    $f = $_FILES['imagemSurfista'];
-    if ($f['error'] !== UPLOAD_ERR_OK || $f['size'] <= 0 || $f['size'] > TAMANHO_MAX || !is_uploaded_file($f['tmp_name'])) {
+    if ($upload['error'] !== UPLOAD_ERR_OK || $upload['size'] <= 0 || $upload['size'] > TAMANHO_MAX || !is_uploaded_file($upload['tmp_name'])) {
         voltar('surf_img');
     }
-    $info = @getimagesize($f['tmp_name']);
-    $permitidos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $info = @getimagesize($upload['tmp_name']);
+    $permitidos = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp'
+    ];
     if ($info === false || !isset($permitidos[$info['mime']])) {
         voltar('surf_img');
     }
     $novoArquivo = 'surfista_' . bin2hex(random_bytes(10)) . '.' . $permitidos[$info['mime']];
-    if (!move_uploaded_file($f['tmp_name'], $pastaDestino . '/' . $novoArquivo)) {
-        error_log('Falha ao mover o upload para ' . $pastaDestino);
+    if (!move_uploaded_file($upload['tmp_name'], PASTA_UPLOAD . $novoArquivo)) {
         voltar('surf_img');
     }
+    $imagemNova = URL_UPLOAD . $novoArquivo;
 }
-if ($id === null && $novoArquivo === null) {
-    voltar('surf_img'); // imagem é obrigatória ao adicionar
+if ($id === null && $imagemNova === null) {
+    voltar('surf_img');
 }
-
-$resultado = 'surf_erro';
-$antiga = '';
-
 try {
+    $conexao->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $conexao->beginTransaction();
-
-    if ($id === null) {
-        // ---------- ADICIONAR ----------
-        $stmt = $conexao->prepare(
-            'INSERT INTO surfistas ("imagemSurfista", nome, descricao, posicao)
-            VALUES (:img, :nome, :descricao, 2000000000) RETURNING id'
-        );
-        $stmt->execute([
-            ':img'       => $caminhoPublico . $novoArquivo,
-            ':nome'      => $nome,
-            ':descricao' => $descricao,
-        ]);
-        $alvo = (int) $stmt->fetchColumn();
-        $resultado = 'surf_ok';
-    } else {
-        // ---------- EDITAR ----------
-        $stmtAtual = $conexao->prepare('SELECT "imagemSurfista" FROM surfistas WHERE id = :id');
-        $stmtAtual->execute([':id' => $id]);
-        $atual = $stmtAtual->fetch(PDO::FETCH_ASSOC);
+    if ($id !== null) {
+        $stmt = $conexao->prepare('SELECT "imagemSurfista" FROM surfistas WHERE id = :id FOR UPDATE');
+        $stmt->execute([':id' => $id]);
+        $atual = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$atual) {
-            throw new RuntimeException('Surfista não encontrado');
-        }
-        if ($novoArquivo !== null) {
-            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao, "imagemSurfista" = :img WHERE id = :id');
-            $stmt->execute([':nome' => $nome, ':descricao' => $descricao, ':img' => $caminhoPublico . $novoArquivo, ':id' => $id]);
-            $antiga = basename((string) $atual['imagemSurfista']);
-        } else {
-            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao WHERE id = :id');
-            $stmt->execute([':nome' => $nome, ':descricao' => $descricao, ':id' => $id]);
-        }
-        $alvo = $id;
-        $resultado = 'surf_edit_ok';
-    }
-
-    // Coloca o surfista na posição pedida e renumera todos (1..n)
-    $ids = idsOrdenadosSurfistas($conexao, $alvo);
-    $indice = max(0, min(count($ids), $posicao - 1));
-    array_splice($ids, $indice, 0, [$alvo]);
-    reordenarSurfistas($conexao, $ids);
-
-    voltar('surfista_erro');
-}
-
-// Upload da imagem (obrigatório ao adicionar, opcional ao editar)
-$novaImagem = null;
-$arquivoNovo = null;
-$f = $_FILES['imagemSurfista'] ?? null;
-if ($f && $f['error'] !== UPLOAD_ERR_NO_FILE) {
-    if ($f['error'] !== UPLOAD_ERR_OK || $f['size'] > 5 * 1024 * 1024) {
-        voltar('surfista_img');
-    }
-    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
-    $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
-    if (!$ext || !@getimagesize($f['tmp_name'])) {
-        voltar('surfista_img');
-    }
-    if (!is_dir(PASTA_UPLOAD) && !mkdir(PASTA_UPLOAD, 0755, true)) {
-        error_log('Não foi possível criar ' . PASTA_UPLOAD);
-        voltar('surfista_img');
-    }
-    $arquivoNovo = bin2hex(random_bytes(12)) . '.' . $ext;
-    if (!move_uploaded_file($f['tmp_name'], PASTA_UPLOAD . $arquivoNovo)) {
-        voltar('surfista_img');
-    }
-    $novaImagem = URL_UPLOAD . $arquivoNovo;
-}
-if ($id === 0 && $novaImagem === null) {
-    voltar('surfista_img');
-}
-
-$imagemAntiga = null;
-try {
-    $conexao->beginTransaction();
-
-    if ($id > 0) {
-        $st = $conexao->prepare('SELECT "imagemSurfista" FROM surfistas WHERE id = :id FOR UPDATE');
-        $st->execute([':id' => $id]);
-        $atual = $st->fetch(PDO::FETCH_ASSOC);
-        if (!$atual) {
-            throw new RuntimeException('Surfista não encontrado: ' . $id);
+            throw new RuntimeException('Surfista não encontrado.');
         }
         $imagemAntiga = $atual['imagemSurfista'];
-
-        $sql = 'UPDATE surfistas SET nome = :nome, descricao = :descricao'
-            . ($novaImagem ? ', "imagemSurfista" = :img' : '')
-            . ' WHERE id = :id';
-        $up = $conexao->prepare($sql);
-        $params = [':nome' => $nome, ':descricao' => $descricao, ':id' => $id];
-        if ($novaImagem) {
-            $params[':img'] = $novaImagem;
+        if ($imagemNova !== null) {
+            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao, "imagemSurfista" = :imagem WHERE id = :id');
+            $stmt->execute([
+                ':nome' => $nome,
+                ':descricao' => $descricao,
+                ':imagem' => $imagemNova,
+                ':id' => $id
+            ]);
+        } else {
+            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao WHERE id = :id');
+            $stmt->execute([
+                ':nome' => $nome,
+                ':descricao' => $descricao,
+                ':id' => $id
+            ]);
         }
-        $up->execute($params);
+        $idFinal = $id;
+        $resultado = 'surf_edit_ok';
     } else {
-        $ins = $conexao->prepare(
-            'INSERT INTO surfistas (nome, descricao, "imagemSurfista", posicao)
-            VALUES (:nome, :descricao, :img, (SELECT COALESCE(MAX(posicao), 0) + 1 FROM surfistas))
-            RETURNING id'
-        );
-        $ins->execute([':nome' => $nome, ':descricao' => $descricao, ':img' => $novaImagem]);
-        $id = (int) $ins->fetchColumn();
+        $stmt = $conexao->prepare('INSERT INTO surfistas (nome, descricao, "imagemSurfista", posicao) VALUES (:nome, :descricao, :imagem, 2000000000) RETURNING id');
+        $stmt->execute([
+            ':nome' => $nome,
+            ':descricao' => $descricao,
+            ':imagem' => $imagemNova
+        ]);
+        $idFinal = (int) $stmt->fetchColumn();
+        $resultado = 'surf_ok';
     }
-
-    reordenar($conexao, $id, $posicao);
+    reordenar($conexao, $idFinal, $posicao);
     $conexao->commit();
 } catch (Throwable $e) {
     if ($conexao->inTransaction()) {
         $conexao->rollBack();
     }
-    error_log('Erro ao salvar surfista: ' . $e->getMessage());
-    if ($novoArquivo) {
-        @unlink($pastaDestino . '/' . $novoArquivo);
+    if ($novoArquivo !== null && is_file(PASTA_UPLOAD . $novoArquivo)) {
+        @unlink(PASTA_UPLOAD . $novoArquivo);
     }
+    error_log('Erro ao salvar surfista: ' . $e->getMessage());
     voltar('surf_erro');
 }
-
-// Remove a imagem antiga (se era um arquivo da pasta de surfistas)
-if ($antiga !== '' && is_file($pastaDestino . '/' . $antiga)) {
-    @unlink($pastaDestino . '/' . $antiga);
+if ($imagemNova !== null && $imagemAntiga !== null) {
+    removerImagem($imagemAntiga);
 }
 voltar($resultado);
-    if ($arquivoNovo) {
-        removerArquivo($arquivoNovo);
-    }
-    error_log('Erro ao salvar surfista: ' . $e->getMessage());
-    voltar('surfista_db');
-}
-
-// Só apaga a imagem antiga depois que tudo deu certo
-if ($novaImagem && $imagemAntiga) {
-    removerArquivo($imagemAntiga);
-}
-
-voltar(isset($atual) ? 'surfista_edit_ok' : 'surfista_ok');

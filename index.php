@@ -195,10 +195,6 @@ $layoutsGaleria = [
                         class="w-full h-full object-cover object-[35%_center] md:object-center" alt="Inglaterra">
                 </div>
             </div>
-            <div class="columns-3">
-
-                <a href="./includes/login.php" class="text-white">Admin</a>
-            </div>
             </footer>
             <?php require_once './components/footer.php' ?>
     </main>
