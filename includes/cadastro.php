@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($senha !== $confirmarSenha) {
         $erro = 'As senhas não coincidem.';
     } else {
-        // lower() nos dois lados: no Postgres a comparação diferencia maiúsculas de minúsculas
+        // lower() nos dois lados para comparar o e-mail sem diferenciar maiúsculas
         $checkEmail = $conexao->prepare(
             "SELECT id FROM usuarios WHERE lower(email) = lower(:email)"
         );
@@ -33,8 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
                 $sucesso = 'Cadastro realizado com sucesso.';
             } catch (PDOException $e) {
-                // 23505 = violação de índice único (e-mail já existe)
-                if ($e->getCode() === '23505') {
+                // 23000 = violação de índice único no MySQL (e-mail já existe)
+                if ($e->getCode() === '23000') {
                     $erro = 'Esse email já foi registrado.';
                 } else {
                     error_log($e->getMessage());
@@ -57,9 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body class="min-h-screen bg-black text-white">
     <main class="relative min-h-screen flex items-center justify-center overflow-hidden py-10">
-        <img src="./assets/img/inglaterra.jpg" class="absolute inset-0 w-full h-full object-cover" alt="">
+        <img src="../assets/img/englandImage.png" class="absolute inset-0 w-full h-full object-cover" alt="">
         <div class="absolute inset-0 bg-black/65"></div>
-        <a href="./index.php" class="absolute top-6 left-6 z-10 font-impact text-2xl text-white hover:text-rose-600 transition-colors">
+        <a href="../index.php" class="absolute top-6 left-6 z-10 font-impact text-2xl text-white hover:text-rose-600 transition-colors">
             INGLATERRA
         </a>
         <div class="relative z-10 w-full max-w-md mx-5 bg-black/50 backdrop-blur-md border border-white/20 p-8 md:p-12">
@@ -101,11 +101,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 Já possui uma conta?
                 <a href="./login.php" class="text-rose-500 hover:text-white transition-colors">Faça login</a>
             </p>
-            <a href="./index.php" class="block text-center text-gray-400 text-sm mt-5 hover:text-white transition-colors">
+            <a href="../index.php" class="block text-center text-gray-400 text-sm mt-5 hover:text-white transition-colors">
                 Voltar para o início
             </a>
         </div>
     </main>
 </body>
 
-</html>
+</html>

@@ -18,10 +18,10 @@ $arquivo = $stmt->fetchColumn();
 if (!$arquivo) {
     exit('Imagem não encontrada na galeria.');
 }
-$stmt = $conexao->prepare("SELECT id FROM imagemPrincipal WHERE nome = ?");
+$stmt = $conexao->prepare("SELECT id FROM imagemprincipal WHERE nome = ?");
 $stmt->execute([$arquivo]);
 if (!$stmt->fetchColumn()) {
-    $stmt = $conexao->prepare("INSERT INTO imagemPrincipal (nome) VALUES (?)");
+    $stmt = $conexao->prepare("INSERT INTO imagemprincipal (nome) VALUES (?)");
     $stmt->execute([$arquivo]);
 }
 $basePath = dirname(dirname($_SERVER['SCRIPT_NAME']));

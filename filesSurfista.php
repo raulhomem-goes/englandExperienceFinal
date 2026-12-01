@@ -24,7 +24,7 @@ $imagensSurfe = [];
 $imagemSurfePrincipal = [];
 try {
     $imagensSurfe = $conexao->query('SELECT id, nome FROM imagensenviadassurfe ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
-    $imagemSurfePrincipal = $conexao->query('SELECT id, nome FROM imagemSurfe ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
+    $imagemSurfePrincipal = $conexao->query('SELECT id, nome FROM imagemsurfe ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar imagens do banner de surfe: " . $e->getMessage());
 }
@@ -32,7 +32,7 @@ try {
 // Surfistas
 $surfistas = [];
 try {
-    $stmtSurfistas = $conexao->query('SELECT id, "imagemSurfista", nome, descricao, posicao FROM surfistas ORDER BY posicao ASC, id ASC');
+    $stmtSurfistas = $conexao->query('SELECT id, imagemSurfista, nome, descricao, posicao FROM surfistas ORDER BY posicao ASC, id ASC');
     $surfistas = $stmtSurfistas->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar surfistas: " . $e->getMessage());
@@ -140,7 +140,7 @@ $msgAtual = $mensagens[$msgKey] ?? null;
                             <div class="flex flex-col sm:flex-row items-center gap-5 border-b border-white/10 py-6 last:border-0">
                                 <img src="./src/uploads/bannerSurfe/<?= htmlspecialchars($principalSurfe['nome'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($principalSurfe['nome'], ENT_QUOTES, 'UTF-8') ?>" class="w-full sm:w-2/5 h-48 object-cover rounded-sm">
                                 <div class="flex flex-wrap justify-center sm:justify-start gap-3">
-                                    <form action="./src/uploads/deleteFromBannerSurfe.php" method="POST">
+                                    <form action="./src/uploads/deletefrombannersurfe.php" method="POST">
                                         <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>">
                                         <button type="submit" name="delete" value="<?= (int) $principalSurfe['id'] ?>" class="group relative flex items-center justify-center overflow-hidden bg-rose-600 px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-rose-700 hover:-translate-y-1">
                                             <span class="relative z-10">Tirar do banner</span>
@@ -281,4 +281,4 @@ $msgAtual = $mensagens[$msgKey] ?? null;
     </main>
 </body>
 
-</html>
+</html>

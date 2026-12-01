@@ -17,10 +17,10 @@ try {
     }
 
     // Só insere no banner se ainda não estiver lá
-    $stmt = $conexao->prepare('SELECT id FROM imagemVisual WHERE nome = ?');
+    $stmt = $conexao->prepare('SELECT id FROM imagemvisual WHERE nome = ?');
     $stmt->execute([$arquivo]);
     if (!$stmt->fetchColumn()) {
-        $stmt = $conexao->prepare('INSERT INTO imagemVisual (nome, datahoraupload) VALUES (?, NOW())');
+        $stmt = $conexao->prepare('INSERT INTO imagemvisual (nome, datahoraupload) VALUES (?, NOW())');
         $stmt->execute([$arquivo]);
     }
 } catch (Throwable $e) {

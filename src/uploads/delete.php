@@ -26,7 +26,7 @@ if (is_file($caminho) && !unlink($caminho)) {
 }
 try {
     $conexao->beginTransaction();
-    $stmt = $conexao->prepare("DELETE FROM imagemPrincipal WHERE nome = ?");
+    $stmt = $conexao->prepare("DELETE FROM imagemprincipal WHERE nome = ?");
     $stmt->execute([$arquivo]);
     $stmt = $conexao->prepare("DELETE FROM imagensenviadas WHERE id = ?");
     $stmt->execute([$id]);

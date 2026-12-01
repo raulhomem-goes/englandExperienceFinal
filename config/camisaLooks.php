@@ -7,7 +7,7 @@
 
 const CAMISA_URL         = './src/uploads/camisa/';
 const CAMISA_DIR         = __DIR__ . '/../src/uploads/camisa/';
-const CAMISA_PLACEHOLDER = './assets/img/camisa-away.jpg';
+const CAMISA_PLACEHOLDER = './assets/img/futebol.png';
 
 /** Conteúdo inicial, usado enquanto a tabela camisa_looks estiver vazia. */
 function camisaPadrao(): array

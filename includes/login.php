@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$email || $senha === '') {
         $erro = 'Preencha todos os campos.';
     } else {
-        // lower() nos dois lados: no Postgres a comparação diferencia maiúsculas de minúsculas
+        // lower() nos dois lados para comparar o e-mail sem diferenciar maiúsculas
         $sql = $conexao->prepare(
             "SELECT id, nome, email, senha FROM usuarios WHERE lower(email) = lower(:email)"
         );
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <main class="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 bg-black/65"></div>
         <form action="login.php" method="POST">
-            <a href="./index.php" class="absolute top-6 left-6 z-10 font-impact text-2xl text-white hover:text-rose-600 transition-colors">
+            <a href="../index.php" class="absolute top-6 left-6 z-10 font-impact text-2xl text-white hover:text-rose-600 transition-colors">
                 INGLATERRA
             </a>
             <div class="relative z-10 w-full max-w-md mx-5 bg-black/50 backdrop-blur-md border border-white/20 p-8 md:p-12">
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     Não possui uma conta?
                     <a href="./cadastro.php" class="text-rose-500 hover:text-white transition-colors">Cadastre-se</a>
                 </p>
-                <a href="./index.php" class="block text-center text-gray-400 text-sm mt-5 hover:text-white transition-colors">
+                <a href="../index.php" class="block text-center text-gray-400 text-sm mt-5 hover:text-white transition-colors">
                     Voltar para o início
                 </a>
             </div>
@@ -81,4 +81,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </main>
 </body>
 
-</html>
+</html>

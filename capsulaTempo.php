@@ -14,9 +14,8 @@ $fotos = [
 // Nuvens que se alternam (a nuvem1 é a que você já tinha)
 $nuvens = [
     './assets/img/nuvem1.png',
-    './assets/img/nuvem2.webp',
-    './assets/img/nuvem3.webp',
-    './assets/img/nuvem4.webp',
+    './assets/img/nuvem2.jpg',
+    './assets/img/nuvem1.jpg',
 ];
 ?>
 <!DOCTYPE html>
@@ -166,4 +165,4 @@ $nuvens = [
     <?php require_once './components/footer.php' ?>
 </body>
 
-</html>
+</html>

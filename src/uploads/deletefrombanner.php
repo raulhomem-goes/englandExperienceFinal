@@ -12,7 +12,7 @@ $id = filter_input(INPUT_POST, 'delete', FILTER_VALIDATE_INT);
 if (!$id) {
     exit('ID inválido.');
 }
-$stmt = $conexao->prepare("DELETE FROM imagemPrincipal WHERE id = ?");
+$stmt = $conexao->prepare("DELETE FROM imagemprincipal WHERE id = ?");
 $stmt->execute([$id]);
 $basePath = dirname(dirname($_SERVER['SCRIPT_NAME']));
 header('Location: ../../files.php');

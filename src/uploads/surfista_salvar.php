@@ -86,7 +86,7 @@ try {
     $conexao->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $conexao->beginTransaction();
     if ($id !== null) {
-        $stmt = $conexao->prepare('SELECT "imagemSurfista" FROM surfistas WHERE id = :id FOR UPDATE');
+        $stmt = $conexao->prepare('SELECT imagemSurfista FROM surfistas WHERE id = :id FOR UPDATE');
         $stmt->execute([':id' => $id]);
         $atual = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$atual) {
@@ -94,7 +94,7 @@ try {
         }
         $imagemAntiga = $atual['imagemSurfista'];
         if ($imagemNova !== null) {
-            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao, "imagemSurfista" = :imagem WHERE id = :id');
+            $stmt = $conexao->prepare('UPDATE surfistas SET nome = :nome, descricao = :descricao, imagemSurfista = :imagem WHERE id = :id');
             $stmt->execute([
                 ':nome' => $nome,
                 ':descricao' => $descricao,
@@ -112,13 +112,13 @@ try {
         $idFinal = $id;
         $resultado = 'surf_edit_ok';
     } else {
-        $stmt = $conexao->prepare('INSERT INTO surfistas (nome, descricao, "imagemSurfista", posicao) VALUES (:nome, :descricao, :imagem, 2000000000) RETURNING id');
+        $stmt = $conexao->prepare('INSERT INTO surfistas (nome, descricao, imagemSurfista, posicao) VALUES (:nome, :descricao, :imagem, 2000000000)');
         $stmt->execute([
             ':nome' => $nome,
             ':descricao' => $descricao,
             ':imagem' => $imagemNova
         ]);
-        $idFinal = (int) $stmt->fetchColumn();
+        $idFinal = (int) $conexao->lastInsertId();
         $resultado = 'surf_ok';
     }
     reordenar($conexao, $idFinal, $posicao);

@@ -14,7 +14,7 @@ $imagensVisual = [];
 $imagemVisualPrincipal = [];
 try {
     $imagensVisual = $conexao->query('SELECT id, nome FROM imagensenviadasvisual ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
-    $imagemVisualPrincipal = $conexao->query('SELECT id, nome FROM imagemVisual ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
+    $imagemVisualPrincipal = $conexao->query('SELECT id, nome FROM imagemvisual ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar imagens do banner: " . $e->getMessage());
 }
@@ -105,7 +105,7 @@ $msgAtual = $mensagens[$msgKey] ?? null;
                             <div class="flex flex-col sm:flex-row items-center gap-5 border-b border-white/10 py-6 last:border-0">
                                 <img src="./src/uploads/bannerVisual/<?= htmlspecialchars($principalVisual['nome'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($principalVisual['nome'], ENT_QUOTES, 'UTF-8') ?>" class="w-full sm:w-2/5 h-48 object-cover rounded-sm">
                                 <div class="flex flex-wrap justify-center sm:justify-start gap-3">
-                                    <form action="./src/uploads/deleteFromBannerVisual.php" method="POST">
+                                    <form action="./src/uploads/deletefrombannervisual.php" method="POST">
                                         <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>">
                                         <button type="submit" name="delete" value="<?= (int) $principalVisual['id'] ?>" class="group relative flex items-center justify-center overflow-hidden bg-rose-600 px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-rose-700 hover:-translate-y-1">
                                             <span class="relative z-10">Tirar do banner</span>

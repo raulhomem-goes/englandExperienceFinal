@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../../config/database.php';
 
 // Página para onde voltar caso o navegador não envie o Referer
-const PAGINA_PADRAO = 'filesSurfe.php';
+const PAGINA_PADRAO = 'filesSurfista.php';
 const PASTA_BANNER  = __DIR__ . '/bannerSurfe/';
 
 $conexao->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

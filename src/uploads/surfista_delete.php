@@ -23,7 +23,7 @@ if ($id < 1) {
 }
 try {
     $conexao->beginTransaction();
-    $stmt = $conexao->prepare('SELECT "imagemSurfista" FROM surfistas WHERE id = :id FOR UPDATE');
+    $stmt = $conexao->prepare('SELECT imagemSurfista FROM surfistas WHERE id = :id FOR UPDATE');
     $stmt->execute([':id' => $id]);
     $surfista = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$surfista) {

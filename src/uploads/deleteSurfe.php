@@ -20,7 +20,7 @@ try {
     }
 
     // Tira do banner e da galeria na mesma transação
-    $stmt = $conexao->prepare('DELETE FROM imagemSurfe WHERE nome = ?');
+    $stmt = $conexao->prepare('DELETE FROM imagemsurfe WHERE nome = ?');
     $stmt->execute([$arquivo]);
     $stmt = $conexao->prepare('DELETE FROM imagensenviadassurfe WHERE id = ?');
     $stmt->execute([$id]);

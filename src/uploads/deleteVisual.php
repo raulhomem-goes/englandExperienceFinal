@@ -20,7 +20,7 @@ try {
     }
 
     // Tira do banner e da galeria na mesma transação
-    $stmt = $conexao->prepare('DELETE FROM imagemVisual WHERE nome = ?');
+    $stmt = $conexao->prepare('DELETE FROM imagemvisual WHERE nome = ?');
     $stmt->execute([$arquivo]);
     $stmt = $conexao->prepare('DELETE FROM imagensenviadasvisual WHERE id = ?');
     $stmt->execute([$id]);

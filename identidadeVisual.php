@@ -4,7 +4,7 @@ require_once __DIR__ . '/config/camisaLooks.php';
 
 $caminhoBannerVisual = './assets/img/visualBG.jpg';
 try {
-    $nomeBanner = $conexao->query('SELECT nome FROM imagemVisual ORDER BY id DESC LIMIT 1')->fetchColumn();
+    $nomeBanner = $conexao->query('SELECT nome FROM imagemvisual ORDER BY id DESC LIMIT 1')->fetchColumn();
     if ($nomeBanner) {
         $nomeBanner = basename($nomeBanner);
         if (is_file(__DIR__ . '/src/uploads/bannerVisual/' . $nomeBanner)) {

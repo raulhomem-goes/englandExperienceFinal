@@ -27,7 +27,7 @@ function caminhoImagemSurfista(string $valor): string
 // Surfistas (mesma estrutura dos pontos turísticos)
 $surfistas = [];
 try {
-    $stmtSurfistas = $conexao->query('SELECT id, "imagemSurfista", nome, descricao, posicao FROM surfistas ORDER BY posicao ASC, id ASC');
+    $stmtSurfistas = $conexao->query('SELECT id, imagemSurfista, nome, descricao, posicao FROM surfistas ORDER BY posicao ASC, id ASC');
     $surfistas = $stmtSurfistas->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("Erro ao buscar surfistas: " . $e->getMessage());
@@ -338,39 +338,7 @@ $msgAtual = $mensagens[$msgKey] ?? null;
             </section>
 
             <!-- ============================= FOOTER ============================= -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-                <section class="bg-black/60 backdrop-blur-md border border-white/20 p-6 md:p-10 rounded-sm">
-                    <div class="flex items-center justify-between mb-8 border-b border-white/20 pb-5">
-                        <div>
-                            <h2 class="font-impact text-3xl md:text-4xl text-white">IMAGENS DO BANCO</h2>
-                            <p class="text-gray-400 text-sm mt-2">Imagens disponíveis para o footer.</p>
-                        </div>
-                        <span class="text-rose-500 font-impact text-3xl">01</span>
-                    </div>
-                    <?php if (!empty($imagensFooter)) {
-                        foreach ($imagensFooter as $imageFooter) { ?>
-                            <div class="flex flex-col sm:flex-row items-center gap-5 border-b border-white/10 py-6 last:border-0">
-                                <img src="./src/uploads/<?= htmlspecialchars($imageFooter['nome'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($imageFooter['nome'], ENT_QUOTES, 'UTF-8') ?>" class="w-full sm:w-2/5 h-48 object-cover rounded-sm">
-                                <div class="flex flex-wrap justify-center sm:justify-start gap-3">
-                                    <form action="./src/uploads/delete.php" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir esta imagem? Ela também será removida do footer, caso esteja sendo utilizada.');">
-                                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>">
-                                        <button type="submit" name="delete" value="<?= (int) $imageFooter['id'] ?>" class="group relative flex items-center justify-center overflow-hidden bg-rose-600 px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-rose-700 hover:-translate-y-1">
-                                            <span class="relative z-10">Deletar</span>
-                                        </button>
-                                    </form>
-                                    <form action="./src/uploads/tofooter.php" method="POST">
-                                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>">
-                                        <button type="submit" name="adicionar" value="<?= (int) $imageFooter['id'] ?>" class="group relative flex items-center justify-center overflow-hidden border border-white/40 bg-white/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white hover:text-black hover:-translate-y-1">
-                                            <span class="relative z-10">Adicionar</span>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        <?php }
-                    } else { ?>
-                        <p class="text-gray-400 text-center py-10">Nenhuma imagem no banco de dados.</p>
-                    <?php } ?>
-                </section>
+            <div class="grid grid-cols-1 gap-8 mt-8">
                 <section class="bg-black/60 backdrop-blur-md border border-white/20 p-6 md:p-10 rounded-sm h-fit">
                     <div class="flex items-center justify-between mb-8 border-b border-white/20 pb-5">
                         <div>
@@ -424,4 +392,4 @@ $msgAtual = $mensagens[$msgKey] ?? null;
     </main>
 </body>
 
-</html>
+</html>
